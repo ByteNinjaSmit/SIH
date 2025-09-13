@@ -10,6 +10,43 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .wrap {
+            position: fixed;
+            /* Fix position on screen */
+            top: 50%;
+            /* Move to center vertically */
+            left: 50%;
+            /* Move to center horizontally */
+            transform: translate(-50%, -50%);
+            /* Perfect centering */
+            width: 100%;
+            /* Full width */
+            /* max-width: 1200px; */
+            /* Optional: set a max width */
+            height: 150px;
+            z-index: 0;
+            /* Stays above other content */
+            pointer-events: none;
+            /* Allows clicking through the wave */
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .curve {
+            fill: none;
+            stroke: #555252;
+            stroke-width: 8;
+            /* Increased thickness */
+            stroke-linecap: round;
+            /* Smooth rounded ends */
+        }
+    </style>
 </head>
 
 <body>
@@ -30,6 +67,14 @@
             <a href="#">Account Settings</a>
             <a href="#">Logout</a>
         </div>
+    </div>
+
+    <!-- Sinewave Line -->
+
+    <div class="wrap">
+        <svg id="wave" viewBox="0 0 1000 200" preserveAspectRatio="none">
+            <path class="curve" d=""></path>
+        </svg>
     </div>
 
     <!-- Main Container -->
@@ -66,6 +111,9 @@
                     <p class="card-desc">When are you planning to go?</p>
                     <input type="date" id="tripDate" class="input">
                 </div>
+
+
+
 
                 <!-- Traveler Count Card -->
                 <div class="card">
@@ -129,11 +177,11 @@
                 </div>
             </div>
 
-                       </div>
-            <div class="btn-group">
-                <button id="nextBtn" class="btn btn-primary">Get Trips</button>
-            </div>
         </div>
+        <div class="btn-group">
+            <button id="nextBtn" class="btn btn-primary">Get Trips</button>
+        </div>
+    </div>
     </div>
 
     <!-- Footer -->
@@ -204,6 +252,34 @@
     </div>
 
     <script src="script.js"></script>
+    <script>
+        (function draw() {
+            const svg = document.getElementById('wave');
+            const path = svg.querySelector('.curve');
+
+            function redraw() {
+                const W = 1000;   // SVG width in viewBox
+                const H = 200;    // SVG height in viewBox
+                const centerY = H / 2;         // Middle line
+                const amplitude = H / 2 - 10;  // Wave height with 10px padding
+                const points = 300;            // Smoothness
+
+                let d = '';
+                for (let i = 0; i <= points; i++) {
+                    const t = i / points;             // 0 to 1
+                    const x = t * W;
+                    const y = centerY - Math.sin(t * Math.PI * 2) * amplitude;
+                    d += i === 0 ? `M${x},${y}` : ` L${x},${y}`;
+                }
+
+                path.setAttribute('d', d);
+            }
+
+            redraw();
+            window.addEventListener('resize', redraw);
+        })();
+    </script>
+
 </body>
 
 </html>
